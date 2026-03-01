@@ -1,0 +1,125 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BMCC Schedule API",
+    "version": "0.2.0",
+    "description": "Fetches BMCC live schedule and catalog data for planning agents."
+  },
+  "servers": [
+    { "url": "https://morris-lined-upc-brooks.trycloudflare.com" }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "summary": "Health check",
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/terms": {
+      "get": {
+        "operationId": "listTerms",
+        "summary": "List schedule terms",
+        "responses": {
+          "200": { "description": "Term list" }
+        }
+      }
+    },
+    "/schedule/{term_id}": {
+      "get": {
+        "operationId": "getSchedule",
+        "summary": "Get schedule for a term",
+        "parameters": [
+          {
+            "name": "term_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "delivery",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Comma-separated delivery filters (Online, Hybrid, Zoom, HYFLEX, Flex, Onground)."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Substring filter on course code or name."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1 },
+            "description": "Maximum number of courses to return."
+          }
+        ],
+        "responses": {
+          "200": { "description": "Course list for the term" }
+        }
+      }
+    },
+    "/catalog/aaot": {
+      "get": {
+        "operationId": "getCatalogAaot",
+        "summary": "Get AAOT requirements from the catalog",
+        "responses": {
+          "200": { "description": "AAOT catalog content" }
+        }
+      }
+    },
+    "/catalog/asot-cs": {
+      "get": {
+        "operationId": "getCatalogAsotCs",
+        "summary": "Get ASOT-CS requirements from the catalog",
+        "responses": {
+          "200": { "description": "ASOT-CS catalog content" }
+        }
+      }
+    },
+    "/catalog/ast-business": {
+      "get": {
+        "operationId": "getCatalogAstBusiness",
+        "summary": "Get AST-Business requirements from the catalog",
+        "responses": {
+          "200": { "description": "AST-Business catalog content" }
+        }
+      }
+    },
+    "/catalog/program/{poid}": {
+      "get": {
+        "operationId": "getCatalogProgram",
+        "summary": "Get catalog content for a program by POID",
+        "parameters": [
+          {
+            "name": "poid",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "catoid",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "print_view",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Program catalog content" }
+        }
+      }
+    }
+  }
+}

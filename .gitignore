@@ -1,0 +1,16 @@
+# Python
+bmcc_schedule_api/.venv/
+bmcc_schedule_api/__pycache__/
+__pycache__/
+*.pyc
+
+# Logs and temp
+*.log
+bmcc_schedule_api/cloudflared.log
+
+# Cloudflared binary (download as needed)
+bmcc_schedule_api/cloudflared.exe
+
+# OS
+.DS_Store
+Thumbs.db
