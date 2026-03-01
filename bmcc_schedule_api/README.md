@@ -38,3 +38,12 @@ cloudflared tunnel --url http://localhost:8000
 ## Notes
 - Published terms only include the current schedule window. Future terms should be marked as projected.
 - The schedule delivery filter accepts values like `Online,Hybrid` and also `Online or Hybrid`.
+
+## Advisor Feedback (MVP)
+- Primary need: align BMCC plans to transfer-school degree requirements (e.g., EOU).
+- Requirement data should be pulled live from the destination school's official pages.
+
+## Roadmap: Transfer School Alignment
+1) Add transfer-school endpoints to `app.py` that fetch and return clean requirement text.
+2) Maintain a mapping layer that links BMCC courses to transfer-school equivalents.
+3) Update the agent prompt to build plans that satisfy transfer requirements first, then AAOT/ASOT.
